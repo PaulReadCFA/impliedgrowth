@@ -5,6 +5,7 @@
 
 import { formatCurrency, formatCurrencySpeech, formatPercentage } from './utils.js';
 import { renderEquationGroup } from '../equation-render.js';
+import { announceResult } from '../view-toggle.js';
 
 /**
  * Render dynamic equation with user's values
@@ -94,4 +95,7 @@ export function renderDynamicEquation(calculations, params) {
       },
     }
   );
+
+  // Headline only: the implied growth rate.
+  announceResult(`Implied growth rate, ${gFormatted}.`);
 }

@@ -35,6 +35,7 @@ import {
   updateToggleButtonStates,
   announceView,
   VIEW_ANNOUNCEMENTS,
+  clearResultAnnouncement,
 } from './view-toggle.js';
 
 // =============================================================================
@@ -165,6 +166,7 @@ function setupInputListeners() {
       } else {
         // Clear calculations if field errors exist
         setState({ growthCalculations: null });
+    clearResultAnnouncement();
       }
     }, 300);
     
@@ -186,6 +188,7 @@ function updateCalculations() {
   // Don't calculate if there are validation errors
   if (hasErrors(errors)) {
     setState({ growthCalculations: null });
+    clearResultAnnouncement();
     return;
   }
   
@@ -198,6 +201,7 @@ function updateCalculations() {
     });
     if (!allFinite(calculations.impliedGrowth)) {
       setState({ growthCalculations: null });
+    clearResultAnnouncement();
       return;
     }
     
@@ -220,6 +224,7 @@ function updateCalculations() {
   } catch (error) {
     console.error('Calculation error:', error);
     setState({ growthCalculations: null });
+    clearResultAnnouncement();
   }
 }
 
@@ -290,7 +295,7 @@ function switchView(view) {
   
   const changed = state.viewMode !== view;
   setState({ viewMode: view });
-  const forceTable = window.innerWidth < 600;
+  const forceTable = window.innerWidth < 768;
   updateToggleButtonStates({ chartBtn, tableBtn, showingChart: view === 'chart', forceTable });
   applyChartTableVisibility({
     chartEl: chartContainer,
@@ -418,8 +423,8 @@ function handleResponsiveView() {
   const helper = $('#chart-helper-text');
   const viewportWidth = window.innerWidth;
   
-  // At very narrow widths (< 600px), force table view and disable chart button
-  if (viewportWidth < 600) {
+  // At very narrow widths (< 768px), force table view and disable chart button
+  if (viewportWidth < 768) {
     if (state.viewMode === 'chart') {
       switchView('table');
     }
@@ -452,7 +457,7 @@ function handleResponsiveView() {
     chartBtn,
     tableBtn,
     showingChart: state.viewMode === 'chart',
-    forceTable: viewportWidth < 600,
+    forceTable: viewportWidth < 768,
   });
 }
 
